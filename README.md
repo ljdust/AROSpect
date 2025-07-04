@@ -5,6 +5,8 @@
 
 **AROSpect** is a modular framework for timing introspection in ROS 2 systems. It enables users to model message-passing architectures using standard node templates (Sensor, Filter, Fusion, Actuator) and perform detailed timing analysis in a controlled, reproducible setup.
 
+![Overview](readme/overview.png)
+
 - **ROS 2 Distribution:** Jazzy
 - **Key Features:**
   - Parameterized nodes with synthetic delays
