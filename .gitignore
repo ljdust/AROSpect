@@ -37,7 +37,7 @@ analysis/log/*.csv
 *.log
 
 # Generated plots or figures
-*.pdf
+#*.pdf
 #*.png
 *.svg
 
