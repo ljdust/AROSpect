@@ -38,7 +38,7 @@ analysis/log/*.csv
 
 # Generated plots or figures
 *.pdf
-*.png
+#*.png
 *.svg
 
 # Git LFS (optional: if you decide to use it)
