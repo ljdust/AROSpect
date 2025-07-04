@@ -1,0 +1,53 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+*.egg
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# macOS files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor/IDE folders
+.vscode/
+.idea/
+*.swp
+# CMake files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Colcon workspace metadata
+.colcon/
+colcon_install_layout.*
+
+# Logs and analysis outputs
+analysis/log/*.csv
+*.log
+
+# Generated plots or figures
+*.pdf
+*.png
+*.svg
+
+# Git LFS (optional: if you decide to use it)
+*.mlmodelc
+*.mlpackage
+*.zip
+
+# Misc
+*.bak
+*.tmp
+*.orig
+

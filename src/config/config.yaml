@@ -1,0 +1,67 @@
+sensor1:
+  ros__parameters:
+    topic_name: "sensor_data1"
+    timer_frequency: 2.0
+    execution_delay: 0.05
+    sensor_id: 10
+
+sensor2:
+  ros__parameters:
+    topic_name: "sensor_data2"
+    timer_frequency: 2.0
+    execution_delay: 0.05
+    sensor_id: 20
+
+filter1:
+  ros__parameters:
+    num_subscriptions: 2
+    subscription_topics:
+      - "sensor_data1"
+      - "sensor_data2"
+    output_topics:
+      - "filtered_data2"
+      - "filtered_data2"
+    execution_delays:
+      - 0.5
+      - 0.5
+    enable_timer: true
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+
+filter2:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "sensor_data1"
+    output_topics:
+      - "filtered_data1"
+    execution_delays:
+      - 0.5
+    enable_timer: true
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+
+actuator:
+  ros__parameters:
+    input_topic: "fused_data"
+    execution_delay: 0.03
+    enable_timer: true
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+    csv_file_path: "/path/to/your/AROSpect/analysis/log/log.csv"
+
+fusion:
+  ros__parameters:
+    mode: "tim"  #sub or "tim"
+    fusion_id: 100 # >=10
+    num_subscriptions: 2
+    subscription_topics:
+      - "filtered_data1"
+      - "filtered_data2"
+    fusion_output_callback: 0 # Only for sub fusion, Value (idx) from 0 to x, identiying the callback from subscription topics
+    fusion_output_topic: "fused_data"
+    timer_period: 1.0  # seconds only for tim fusion
+    execution_delay: 0.1  # seconds
+    enable_timer: true
+    timer_frequency: 0.1
+    timer_execution_delay: 0.2

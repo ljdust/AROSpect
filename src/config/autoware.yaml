@@ -1,0 +1,234 @@
+FrontLidarDriver:
+  ros__parameters:
+    topic_name: "FrontLidarDriver"
+    timer_frequency: 0.1
+    execution_delay: 0.0007
+    sensor_id: 10
+RearLidarDriver:
+  ros__parameters:
+    topic_name: "RearLidarDriver"
+    timer_frequency: 0.1
+    execution_delay: 0.0005
+    sensor_id: 20
+PointsTransformerFront:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "FrontLidarDriver"
+    output_topics:
+      - "PointsTransformerFront"
+    execution_delays:
+      - 0.00587
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+PointsTransformerRear:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "RearLidarDriver"
+    output_topics:
+      - "PointsTransformerRear"
+    execution_delays:
+      - 0.00381
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+PointCloudFusion:
+  ros__parameters:
+    num_subscriptions: 2
+    subscription_topics:
+      - "PointsTransformerFront"
+      - "PointsTransformerRear"
+    output_topics:
+      - "PointCloudFusion"
+      - "PointCloudFusion"
+    execution_delays:
+      - 0.00276
+      - 0.00455
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+RayGroundFilter:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "PointCloudFusion"
+    output_topics:
+      - "RayGroundFilter"
+    execution_delays:
+      - 0.00328
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+VoxelGridDownsampler:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "PointCloudFusion"
+    output_topics:
+      - "VoxelGridDownsampler"
+    execution_delays:
+      - 0.00386
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+EuclideanClusterDetector:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "RayGroundFilter"
+    output_topics:
+      - "EuclideanClusterDetector"
+    execution_delays:
+      - 0.00531
+    enable_timer: true
+    timer_frequency: 0.025
+    timer_execution_delay: 0.0057
+ObjectCollisionEstimator:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "EuclideanClusterDetector"
+    output_topics:
+      - "ObjectCollisionEstimator"
+    execution_delays:
+      - 0.00425
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+PointCloudMapLoader:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "PointCloudMap"
+    output_topics:
+      - "PointCloudMapLoader"
+    execution_delays:
+      - 0.00288
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+PointCloudMap:
+  ros__parameters:
+    topic_name: "PointCloudMap"
+    timer_frequency: 0.12
+    execution_delay: 0.000012
+    sensor_id: 30
+NDTLocalizer:
+  ros__parameters:
+    num_subscriptions: 2
+    subscription_topics:
+      - "VoxelGridDownsampler"
+      - "PointCloudMapLoader"
+    output_topics:
+      - "NDTLocalizer"
+      - "NDTLocalizer"
+    execution_delays:
+      - 0.00255
+      - 0.00282
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+Lanelet2GlobalPlanner:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "NDTLocalizer"
+    output_topics:
+      - "Lanelet2GlobalPlanner"
+    execution_delays:
+      - 0.00305
+    enable_timer: true
+    timer_frequency: 0.06
+    timer_execution_delay: 0.00001
+Lanelet2MapLoader:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "Lanelet2GlobalPlanner"
+    output_topics:
+      - "Lanelet2MapLoader"
+    execution_delays:
+      - 0.00276
+    enable_timer: true
+    timer_frequency: 0.1
+    timer_execution_delay: 0.00001
+ParkingPlanner:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "Lanelet2MapLoader"
+    output_topics:
+      - "ParkingPlanner"
+    execution_delays:
+      - 0.00272
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+LanePlanner:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "Lanelet2MapLoader"
+    output_topics:
+      - "LanePlanner"
+    execution_delays:
+      - 0.00445
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+BehaviorPlanner:
+  ros__parameters:
+    mode: "tim"  # or "tim"
+    fusion_id: 100 # >=100
+    num_subscriptions: 6
+    subscription_topics:
+      - "ObjectCollisionEstimator"
+      - "NDTLocalizer"
+      - "Lanelet2GlobalPlanner"
+      - "Lanelet2MapLoader"
+      - "ParkingPlanner"
+      - "LanePlanner"
+    fusion_output_callback: 0 # Only for sub fusion, Value (idx) from 0 to x, identiying the callback from subscription topics
+    fusion_output_topic: "BehaviorPlanner"
+    timer_period: 0.1  # seconds only for tim fusion
+    execution_delay: 0.00001 # seconds
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.2
+MPCController:
+  ros__parameters:
+    num_subscriptions: 1
+    subscription_topics:
+      - "BehaviorPlanner"
+    output_topics:
+      - "MPCController"
+    execution_delays:
+      - 0.00291
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+VehicleInterface:
+  ros__parameters:
+    num_subscriptions: 2
+    subscription_topics:
+      - "MPCController"
+      - "BehaviorPlanner"
+    output_topics:
+      - "VehicleInterface"
+      - "N"
+    execution_delays:
+      - 0.00276
+      - 0.000009
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+VehicleDBWSystem:
+  ros__parameters:
+    input_topic: "VehicleInterface"
+    execution_delay: 0.00698
+    enable_timer: false
+    timer_frequency: 0.1
+    timer_execution_delay: 0.1
+    csv_file_path: "/path/to/AROSpect/analysis/log/log_autoware.csv"
