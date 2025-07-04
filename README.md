@@ -83,7 +83,7 @@ The source code for the sensor template can be found at [sensor.cpp](src/nodes/s
 
 - **Architecture**
   
-  ![Sensor Architecture](Readme/sensor.png)
+  ![Sensor Architecture](readme/sensor.png)
 
 - **Behavior**: Emits time-stamped messages on a configurable timer.
 
@@ -141,7 +141,7 @@ The source code for the sensor template can be found at [sensor.cpp](src/nodes/f
 
 - **Architecture**
   
-  ![Filter Architecture](Readme/filter.png)
+  ![Filter Architecture](readme/filter.png)
 
 - **Behavior**: Processes incoming messages and republishes them.
 
@@ -206,7 +206,7 @@ The source code for the sensor template can be found at [fusion.cpp](src/nodes/f
 
 - **Architecture**
   
-  ![Fusion Architecture](Readme/fusion.png)
+  ![Fusion Architecture](readme/fusion.png)
 
 There are different implementations of a fusion node possible. A subscription fusion fuses messages through a subscription callback. A timer fusion fuses messages in a timer callback.
 Blocking can be used as well.
@@ -276,7 +276,7 @@ The actuator receives a message and acts as a sink for the processing chain. In 
 
 - **Architecture**
   
-  ![Actuator Architecture](Readme/actuator.png)
+  ![Actuator Architecture](readme/actuator.png)
 
 - **Behavior**: Receives final fused messages, logs to CSV.
 
@@ -362,14 +362,14 @@ python3 analysis/analysis.py
 
 The `analysis.py` script generates aligned plots of timing propagation across nodes. The example below illustrates how data from `sensor_1` is processed through different filters and fusion paths:
 
-![Analysis Output](Readme/plot_extended.png)
+![Analysis Output](readme/plot_extended.png)
 
 Subplots are aligned per actuator event, showing which sensor and processing path contributed to each final decision.
 
 The pyton script analysis.py plots the time delays for each message from each sensor. Each sensor is shown in a different subplot. The plots are aligned, such that each column is one instance of a received message in the actuator and on what sensor readings the information is based. In fusion nodes, sensor readings from the same sensor can take different paths, hence there might be multiple instances of the same sensor. The different instances are shown through incremented ids. E.g. 21 and 20 are readings from the same sensor, but taken a different path in the fusion node (callback 0 and callback 1).
 
 The following image
-Readme/plot.pdf is an analysis output of running the system shown in the overview. Sensor Data of sensor 1 can take paths through filter 1 and filter 2 before they get fused. Hence the fusion result can be based solely on filter 1 or filter 1 and filter 2. In the analysis, the subplot 11 is for messages from sensor 1 traveling through filter 2 before getting fused and subplot 10 is for messages from sensor 1 traveling through filter 1 before getting fused.
+readme/plot.pdf is an analysis output of running the system shown in the overview. Sensor Data of sensor 1 can take paths through filter 1 and filter 2 before they get fused. Hence the fusion result can be based solely on filter 1 or filter 1 and filter 2. In the analysis, the subplot 11 is for messages from sensor 1 traveling through filter 2 before getting fused and subplot 10 is for messages from sensor 1 traveling through filter 1 before getting fused.
 
 
 ---
