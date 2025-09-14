@@ -1,0 +1,46 @@
+# config/experiment.yaml
+#what about fixed positions?
+#min distance when spawning
+spawner_node:
+  ros__parameters:
+    num_turtles: 3
+    x_min: 1.0
+    x_max: 10.0
+    y_min: 1.0
+    y_max: 10.0
+
+# Add a deterministic target list? instead of random.
+# what about deadlocks?
+target_generator_node:
+  ros__parameters:
+    num_turtles: 3
+    world_min: 1.0
+    world_max: 10.0
+    reach_threshold: 1.0 #0.4
+    target_check_period_ms: 1
+
+path_planner_node:
+  ros__parameters:
+    num_turtles: 3
+    planner_delay_ms: 20      # inject here 30 5
+    planner_max_speed: 1.8
+    target_check_period_ms: 1
+
+collision_monitor_node:
+  ros__parameters:
+    num_turtles: 3
+    safe_distance: 1.5
+    monitor_delay_ms: 20       # inject here
+    min_speed_scale: 0.0       # 0.2
+    target_check_period_ms: 1
+
+controller_node:
+  ros__parameters:
+    num_turtles: 3
+    controller_delay_ms: 20   # inject here 20
+    target_check_period_ms: 1
+
+logger_node:
+  ros__parameters:
+    num_turtles: 1
+    csv_path: "/home/ldt01/Documents/Turtle_AROSpect/src/turtle_exp/log"
