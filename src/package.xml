@@ -3,7 +3,7 @@
   <name>your_package_name</name>
   <version>0.0.1</version>
   <description>Sensor node with timing and custom message</description>
-  <maintainer email="your.email@example.com">Your Name</maintainer>
+  <maintainer email="lukas@scailab.se">Lukas Dust - SCANDINAVIAN AI LABORATORY - SCAILAB AB</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

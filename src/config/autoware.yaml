@@ -1,14 +1,14 @@
 FrontLidarDriver:
   ros__parameters:
     topic_name: "FrontLidarDriver"
-    timer_frequency: 0.1
-    execution_delay: 0.0007
+    timer_period_ms: 100.0
+    execution_delay_ms: 0.7
     sensor_id: 10
 RearLidarDriver:
   ros__parameters:
     topic_name: "RearLidarDriver"
-    timer_frequency: 0.1
-    execution_delay: 0.0005
+    timer_period_ms: 100.0
+    execution_delay_ms: 0.5
     sensor_id: 20
 PointsTransformerFront:
   ros__parameters:
@@ -18,10 +18,10 @@ PointsTransformerFront:
     output_topics:
       - "PointsTransformerFront"
     execution_delays:
-      - 0.00587
+      - 5.87
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 PointsTransformerRear:
   ros__parameters:
     num_subscriptions: 1
@@ -30,10 +30,10 @@ PointsTransformerRear:
     output_topics:
       - "PointsTransformerRear"
     execution_delays:
-      - 0.00381
+      - 3.81
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 PointCloudFusion:
   ros__parameters:
     num_subscriptions: 2
@@ -44,11 +44,11 @@ PointCloudFusion:
       - "PointCloudFusion"
       - "PointCloudFusion"
     execution_delays:
-      - 0.00276
-      - 0.00455
+      - 2.76
+      - 4.55
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100
+    timer_execution_delay_ms: 100
 RayGroundFilter:
   ros__parameters:
     num_subscriptions: 1
@@ -57,10 +57,10 @@ RayGroundFilter:
     output_topics:
       - "RayGroundFilter"
     execution_delays:
-      - 0.00328
+      - 3.28
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 VoxelGridDownsampler:
   ros__parameters:
     num_subscriptions: 1
@@ -69,10 +69,10 @@ VoxelGridDownsampler:
     output_topics:
       - "VoxelGridDownsampler"
     execution_delays:
-      - 0.00386
+      - 3.86
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 EuclideanClusterDetector:
   ros__parameters:
     num_subscriptions: 1
@@ -81,10 +81,10 @@ EuclideanClusterDetector:
     output_topics:
       - "EuclideanClusterDetector"
     execution_delays:
-      - 0.00531
+      - 5.31
     enable_timer: true
-    timer_frequency: 0.025
-    timer_execution_delay: 0.0057
+    timer_period_ms: 25.0
+    timer_execution_delay_ms: 5.7
 ObjectCollisionEstimator:
   ros__parameters:
     num_subscriptions: 1
@@ -93,10 +93,10 @@ ObjectCollisionEstimator:
     output_topics:
       - "ObjectCollisionEstimator"
     execution_delays:
-      - 0.00425
+      - 4.25
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 PointCloudMapLoader:
   ros__parameters:
     num_subscriptions: 1
@@ -105,15 +105,15 @@ PointCloudMapLoader:
     output_topics:
       - "PointCloudMapLoader"
     execution_delays:
-      - 0.00288
+      - 2.88
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 PointCloudMap:
   ros__parameters:
     topic_name: "PointCloudMap"
-    timer_frequency: 0.12
-    execution_delay: 0.000012
+    timer_period_ms: 120.0
+    execution_delay_ms: 0.012
     sensor_id: 30
 NDTLocalizer:
   ros__parameters:
@@ -125,11 +125,11 @@ NDTLocalizer:
       - "NDTLocalizer"
       - "NDTLocalizer"
     execution_delays:
-      - 0.00255
-      - 0.00282
+      - 2.55
+      - 2.82
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 Lanelet2GlobalPlanner:
   ros__parameters:
     num_subscriptions: 1
@@ -138,10 +138,10 @@ Lanelet2GlobalPlanner:
     output_topics:
       - "Lanelet2GlobalPlanner"
     execution_delays:
-      - 0.00305
+      - 3.05
     enable_timer: true
-    timer_frequency: 0.06
-    timer_execution_delay: 0.00001
+    timer_period_ms: 60.0
+    timer_execution_delay_ms: 0.01
 Lanelet2MapLoader:
   ros__parameters:
     num_subscriptions: 1
@@ -150,10 +150,10 @@ Lanelet2MapLoader:
     output_topics:
       - "Lanelet2MapLoader"
     execution_delays:
-      - 0.00276
+      - 2.76
     enable_timer: true
-    timer_frequency: 0.1
-    timer_execution_delay: 0.00001
+    timer_period_ms: 100
+    timer_execution_delay_ms: 0.01
 ParkingPlanner:
   ros__parameters:
     num_subscriptions: 1
@@ -162,10 +162,10 @@ ParkingPlanner:
     output_topics:
       - "ParkingPlanner"
     execution_delays:
-      - 0.00272
+      - 2.72
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 LanePlanner:
   ros__parameters:
     num_subscriptions: 1
@@ -174,10 +174,10 @@ LanePlanner:
     output_topics:
       - "LanePlanner"
     execution_delays:
-      - 0.00445
+      - 4.45
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 BehaviorPlanner:
   ros__parameters:
     mode: "tim"  # or "tim"
@@ -192,11 +192,11 @@ BehaviorPlanner:
       - "LanePlanner"
     fusion_output_callback: 0 # Only for sub fusion, Value (idx) from 0 to x, identiying the callback from subscription topics
     fusion_output_topic: "BehaviorPlanner"
-    timer_period: 0.1  # seconds only for tim fusion
-    execution_delay: 0.00001 # seconds
+    timer_period: 100.0  # seconds only for tim fusion
+    execution_delay_ms: 0.01 # seconds
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.2
+    distraction_timer_period_ms: 100.0
+    distraction_timer_execution_delay_ms: 200.0
 MPCController:
   ros__parameters:
     num_subscriptions: 1
@@ -205,10 +205,10 @@ MPCController:
     output_topics:
       - "MPCController"
     execution_delays:
-      - 0.00291
+      - 2.91
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 0.1
+    timer_execution_delay_ms: 0.1
 VehicleInterface:
   ros__parameters:
     num_subscriptions: 2
@@ -222,13 +222,13 @@ VehicleInterface:
       - 0.00276
       - 0.000009
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 VehicleDBWSystem:
   ros__parameters:
     input_topic: "VehicleInterface"
-    execution_delay: 0.00698
+    execution_delay_ms: 6.98
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
     csv_file_path: "/path/to/AROSpect/analysis/log/log_autoware.csv"

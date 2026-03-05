@@ -154,6 +154,6 @@ def process_csv(filename):
     return all_sensor_durations, all_sensor_timestamps, all_sensor_timestamps_ids
 
 if __name__ == "__main__":
-    filename = "log/log.csv" # Replace with your actual CSV file path
+    filename = "turtlesim_turtle1_SC_Revision.csv" # Replace with your actual CSV file path
     results, ts, tsid = process_csv(filename)
-    plot_stacked_sensor_segments(tsid,results,False)
+    plot_stacked_sensor_segments(tsid,results,True)

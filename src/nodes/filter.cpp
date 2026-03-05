@@ -7,6 +7,8 @@
 #include "rclcpp/rclcpp.hpp"
 #include "your_package_name/msg/counter_msg.hpp"
 #include "your_package_name/msg/stamped_id.hpp"
+#include "./utilities.hpp"
+
 
 using namespace std::chrono_literals;
 using your_package_name::msg::CounterMsg;
@@ -20,17 +22,17 @@ public:
     {
         this->declare_parameter<std::string>("input_topic", "sensor_1/data");
         this->declare_parameter<std::string>("output_topic", "filtered/data");
-        this->declare_parameter<std::vector<double>>("execution_delays");
+        this->declare_parameter<std::vector<double>>("execution_delays_ms");
         this->declare_parameter<bool>("enable_timer", false);
-        this->declare_parameter<double>("timer_frequency", 1.0);
-        this->declare_parameter<double>("timer_execution_delay", 0.0);
+        this->declare_parameter<double>("timer_period_ms", 1.0);
+        this->declare_parameter<double>("timer_execution_delay_ms", 0.0);
         this->declare_parameter<int>("num_subscriptions", 1);
         this->declare_parameter<std::vector<std::string>>("subscription_topics");
         this->declare_parameter<std::vector<std::string>>("output_topics");
 
         input_topic_ = this->get_parameter("input_topic").as_string();
         output_topic_ = this->get_parameter("output_topic").as_string();
-        execution_delays_ = this->get_parameter("execution_delays").as_double_array();
+        execution_delays_ = this->get_parameter("execution_delays_ms").as_double_array();
         num_subs_ = this->get_parameter("num_subscriptions").as_int();
         auto input_topics = this->get_parameter("subscription_topics").as_string_array();
         auto output_topics = this->get_parameter("output_topics").as_string_array();
@@ -62,7 +64,8 @@ public:
                 new_msg.stamped_ids[idx] = new_entry;
                 new_msg.counter = idx + 1;
 
-                std::this_thread::sleep_for(std::chrono::duration<double>(delay));
+                burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(delay)));
                 pub->publish(new_msg);
             };
 
@@ -71,9 +74,9 @@ public:
 
 
         if (this->get_parameter("enable_timer").as_bool()) {
-            double freq = this->get_parameter("timer_frequency").as_double();
-            timer_execution_delay_ = this->get_parameter("timer_execution_delay").as_double();
-            auto period = std::chrono::duration<double>(freq);
+            double freq = this->get_parameter("timer_period_ms").as_double();
+            timer_execution_delay_ = this->get_parameter("timer_execution_delay_ms").as_double();
+            auto period = std::chrono::duration<double, std::milli>(freq);
             timer_ = this->create_wall_timer(period, std::bind(&FilterNode::timer_callback, this));
         }
     }
@@ -83,8 +86,24 @@ private:
     void timer_callback()
     {
         auto t0 = this->now();
-        std::this_thread::sleep_for(std::chrono::duration<double>(timer_execution_delay_));
+        burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(timer_execution_delay_)));
         //RCLCPP_INFO(this->get_logger(), "Timer callback triggered at %.3f", t0.seconds());
+    }
+
+    void burn_cpu_cycles(std::chrono::nanoseconds duration)
+    {
+        if (duration > std::chrono::nanoseconds::zero()) {
+        auto end_time = examples_rclcpp_cbg_executor::get_current_thread_time() + duration;
+        int x = 0;
+        bool do_again = true;
+        while (do_again) {
+        while (x != std::rand() && x % 1000 != 0) {
+            x++;
+        }
+        do_again = (examples_rclcpp_cbg_executor::get_current_thread_time() < end_time);
+        }
+    }
     }
 
     std::vector<rclcpp::Subscription<CounterMsg>::SharedPtr> subscriptions_;

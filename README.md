@@ -98,8 +98,8 @@ Execution:
 #### Parameters
 The sensor callback requires four parameters to be set.
 1. Topic_name: name of the topic the sensor publishes its data
-2. timer_frequency: period in seconds #TODO: change to timer_period in code
-3. execution_delay: minimum time in ms the execution should delay the sending of the message
+2. timer_period_s: period in seconds
+3. execution_delay_ms: minimum time in ms the execution should delay the sending of the message
 4. sensor_id: a unique id from 0 to 100 in 10 increments. E.g. 0, 10, 20.
 
 #### Yaml Configuration
@@ -107,8 +107,8 @@ The sensor callback requires four parameters to be set.
 example_sensor:
   ros__parameters:
     topic_name: "sensor_data1"
-    timer_frequency: 2.0
-    execution_delay: 0.05
+    timer_period_ms: 2000.0
+    execution_delay_ms: 50.0
     sensor_id: 10
 ```
 #### Launch.py Configuration
@@ -158,10 +158,10 @@ Two different filter callbacks can publish to the same topic.
 1.    num_subscriptions: amount of subscriptions the filter should have.
 2.    subscription_topics: a list of topics the filter should subscribe to.
 3.    output_topics: a list of topics the filter should publish to. Note that the publishers will be initialised in the subscription callbacks according to the order of declaration. 
-4.    execution_delays: delay in ms for each subscription callback. The order follows the order as the subscriptions are initialised.
+4.    execution_delays_ms: delay in ms for each subscription callback. The order follows the order as the subscriptions are initialised.
 5.    enable_timer: true or false, enables a timer to block the execution periodically
-6.    timer_frequency: 0.1 #TODO: change to period Period in seconds of the blocking timer
-7.    timer_execution_delay: 0.1 minimum time in seconds the timer should execute
+6.    timer_period_ms: 0.1 #TODO: change to period Period in seconds of the blocking timer
+7.    timer_execution_delay_ms: 0.1 minimum time in seconds the timer should execute
 
 #### Yaml Configuration
 ```yaml
@@ -170,10 +170,10 @@ filter:
     num_subscriptions: 2
     subscription_topics: ["sensor_data1", "sensor_data2"]
     output_topics: ["filtered_data1", "filtered_data1"]
-    execution_delays: [0.5, 0.5]
+    execution_delays_ms: [500.0, 500.0]
     enable_timer: true
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
 ```
 
 #### Launch.py
@@ -223,11 +223,11 @@ Blocking can be used as well.
     subscription_topics: topic names of subscriptions
     fusion_output_callback: Only for subscription fusion, Value (idx, 0 -> x), identifying the callback from subscription topics
     fusion_output_topic: topic name of the output topic
-    timer_period: 1.0  period in seconds only for timer fusion callback
-    execution_delay: 0.1 execution delay in callbacks #TODO: make unique for each callback
+    fusion_timer_period_ms: 1.0  period in milliseconds only for timer fusion callback
+    execution_delay_ms: 0.1 execution delay in milliseconds in the callbacks #TODO: make unique for each callback
     enable_timer: true or false: blocking timer callback
-    timer_frequency: period in ms for the blocking timer #TODO: change name to period
-    timer_execution_delay: execution delay in ms for the blocking timer
+    distraction_timer_period_ms: period in ms for the blocking timer #TODO: change name to period
+    distraction_timer_execution_delay_ms: execution delay in ms for the blocking timer
 
 #### Yaml Configuration
 ```yaml
@@ -239,11 +239,11 @@ fusion:
     subscription_topics: ["filtered_data1", "filtered_data2"]
     fusion_output_callback: 0
     fusion_output_topic: "fused_data"
-    timer_period: 1.0
-    execution_delay: 0.1
+    fusion_timer_period_ms: 1000.0
+    execution_delay_ms: 100.0
     enable_timer: true
-    timer_frequency: 0.1
-    timer_execution_delay: 0.2
+    distraction_timer_period_ms: 100.0
+    distraction_timer_execution_delay_ms: 200.0
 ```
 
 #### Launch.py
@@ -291,10 +291,10 @@ Execution order:
 #### Parameters
 1.2 Parameters and Initialisation
 1.    input_topic: input topic name
-2.    execution_delay: delay in seconds
+2.    execution_delay_ms: execution delay in milliseconds
 3.    enable_timer: true or false for blocking timer
-4.    timer_frequency: period in seconds for blocking timer #TODO: change name to period in code
-5.    timer_execution_delay: delay in seconds
+4.    timer_period_ms: period in seconds for blocking timer
+5.    timer_execution_delay_ms: delay in milliseconds
 6.    csv_file_path: file path to the csv log file
 
 #### YAML Config
@@ -302,10 +302,10 @@ Execution order:
 actuator:
   ros__parameters:
     input_topic: "fused_data"
-    execution_delay: 0.03
+    execution_delay_ms: 30.0
     enable_timer: true
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
     csv_file_path: "/your/path/to/analysis/log/log.csv"
 ```
 

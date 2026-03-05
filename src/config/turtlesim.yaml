@@ -1,22 +1,22 @@
 sensor1:
   ros__parameters:
     topic_name: "turtle1/pose"
-    timer_frequency: 0.01
-    execution_delay: 0.0001
+    timer_period_ms: 10.0
+    execution_delay_ms: 0.1
     sensor_id: 10
 
 sensor2:
   ros__parameters:
     topic_name: "turtle2/pose"
-    timer_frequency: 0.01
-    execution_delay: 0.0001
+    timer_period_ms: 10.0
+    execution_delay_ms: 0.1
     sensor_id: 20
 
 sensor3:
   ros__parameters:
     topic_name: "turtle3/pose"
-    timer_frequency: 0.01
-    execution_delay: 0.0001
+    timer_period_ms: 10.0
+    execution_delay_ms: 0.1
     sensor_id: 30
 
 collision_monitor:
@@ -30,11 +30,11 @@ collision_monitor:
       - "turtle3/pose"
     fusion_output_callback: 0 # Only for sub fusion, Value (idx) from 0 to x, identiying the callback from subscription topics
     fusion_output_topic: "turtle1/speed_scale"
-    timer_period: 0.001  # seconds only for tim fusion
-    execution_delay: 0.0001  # seconds
+    fusion_timer_period_ms: 1.0  # milliseconds only for tim fusion
+    execution_delay_ms: 0.1  # milliseconds
     enable_timer: false
     timer_frequency: 0.1
-    timer_execution_delay: 0.2
+    timer_execution_delay_ms: 0.0
 
 target_generator:
   ros__parameters:
@@ -45,11 +45,11 @@ target_generator:
       - "turtle1/pose"
     fusion_output_callback: 0 # Only for sub fusion, Value (idx) from 0 to x, identiying the callback from subscription topics
     fusion_output_topic: "turtle1/target"
-    timer_period: 0.001  # seconds only for tim fusion
-    execution_delay: 0.0001  # seconds
+    fusion_timer_period_ms: 1.0  # milliseconds only for tim fusion
+    execution_delay_ms: 0.1  # milliseconds
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.2
+    timer_frequency: 100.0
+    timer_execution_delay_ms: 0.0
 path_planner:
   ros__parameters:
     mode: "tim"  #sub or "tim"
@@ -60,34 +60,34 @@ path_planner:
       - "turtle1/pose"
     fusion_output_callback: 0 # Only for sub fusion, Value (idx) from 0 to x, identiying the callback from subscription topics
     fusion_output_topic: "turtle1/cmd_vel_des"
-    timer_period: 0.001  # seconds only for tim fusion
-    execution_delay: 0.0001  # seconds
+    fusion_timer_period_ms: 1.0  # milliseconds only for tim fusion
+    execution_delay_ms: 0.1  # milliseconds
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.2
+    distraction_timer_period_ms: 100.0
+    distraction_timer_execution_delay_ms: 0.0
 controller:
   ros__parameters:
     mode: "tim"  #sub or "tim"
     fusion_id: 400 # >=10
     num_subscriptions: 2
     subscription_topics:
-      - "turtle1/cmd_vel_des"
       - "turtle1/speed_scale"
+      - "turtle1/cmd_vel_des"
     fusion_output_callback: 0 # Only for sub fusion, Value (idx) from 0 to x, identiying the callback from subscription topics
     fusion_output_topic: "turtle1/cmd_vel"
-    timer_period: 0.001  # seconds only for tim fusion
-    execution_delay: 0.02  # seconds
+    fusion_timer_period_ms: 1.0  # seconds only for tim fusion
+    execution_delay_ms: 20.0  # milliseconds
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.2
+    distraction_timer_period_ms: 100.0
+    distraction_timer_execution_delay_ms: 100.0
 actuator:
   ros__parameters:
     input_topic: "turtle1/cmd_vel"
-    execution_delay: 0.0
+    execution_delay_ms: 0.1
     enable_timer: false
-    timer_frequency: 0.1
-    timer_execution_delay: 0.1
-    csv_file_path: "/home/ldt01/Documents/AROSpect/analysis/log/turtlesim_turtle1_SCvv.csv"
+    timer_period_ms: 100.0
+    timer_execution_delay_ms: 100.0
+    csv_file_path: "/home/ldt01/Documents/AROSpectRevision/AROSpect/analysis/turtlesim_turtle1_SC_Revision.csv"
 
 #Scenario 1: 10 ms sensors, 10 ms sensors, 1ms update rate, 0 ms delay (large jitter in section 2, many following sequences based on the same sensor information)
 #Scenario 2: 10 ms sensors, 10ms, 10ms update rate, 1ms controller, 0 ms delay (large jitter in section 2, many following sequences based on the same sensor information)

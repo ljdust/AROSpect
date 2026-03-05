@@ -2,10 +2,12 @@
 #include "your_package_name/msg/counter_msg.hpp"
 #include "your_package_name/msg/stamped_id.hpp"
 #include "builtin_interfaces/msg/time.hpp"
+#include "./utilities.hpp"
 
 #include <fstream>
 #include <chrono>
 #include <string>
+
 
 using std::placeholders::_1;
 using namespace std::chrono_literals;
@@ -16,25 +18,25 @@ class ActuatorNode : public rclcpp::Node {
 public:
     ActuatorNode() : Node("actuator") {
         this->declare_parameter<std::string>("input_topic", "filtered");
-        this->declare_parameter<double>("execution_delay", 0.0);
+        this->declare_parameter<double>("execution_delay_ms", 0.0);
         this->declare_parameter<std::string>("csv_file_path", "/tmp/timing_log.csv");
         this->declare_parameter<bool>("enable_timer", false);
-        this->declare_parameter<double>("timer_period", 1.0);
-        this->declare_parameter<double>("timer_execution_delay", 0.0);
+        this->declare_parameter<double>("timer_period_ms", 1.0);
+        this->declare_parameter<double>("timer_execution_delay_ms", 0.0);
 
         std::string input_topic = this->get_parameter("input_topic").as_string();
-        execution_delay_ = this->get_parameter("execution_delay").as_double();
+        execution_delay_ = this->get_parameter("execution_delay_ms").as_double();
         csv_file_path_ = this->get_parameter("csv_file_path").as_string();
         bool enable_timer = this->get_parameter("enable_timer").as_bool();
-        timer_period_ = this->get_parameter("timer_period").as_double();
-        timer_execution_delay_ = this->get_parameter("timer_execution_delay").as_double();
+        timer_period_ = this->get_parameter("timer_period_ms").as_double();
+        timer_execution_delay_ = this->get_parameter("timer_execution_delay_ms").as_double();
 
         sub_ = this->create_subscription<CounterMsg>(input_topic, 10, std::bind(&ActuatorNode::callback, this, _1));
 
         if (enable_timer) {
             timer_ = this->create_wall_timer(
                 std::chrono::duration_cast<std::chrono::nanoseconds>(
-                    std::chrono::duration<double>(timer_period_)),
+                    std::chrono::duration<double, std::milli>(timer_period_)),
                 std::bind(&ActuatorNode::timer_callback, this));
         }
     }
@@ -64,8 +66,8 @@ private:
 
         //RCLCPP_INFO(this->get_logger(), "Actuator callback received chain from Sensor %d count: %d",msg->stamped_ids[0].id, msg->stamped_ids[0].counter);
 
-        rclcpp::sleep_for(std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::duration<double>(execution_delay_)));
+        burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(execution_delay_)));
 
         rclcpp::Time post_exec = this->now();
 
@@ -111,8 +113,22 @@ private:
         rclcpp::Time now = this->now();
         //RCLCPP_INFO(this->get_logger(), "Actuator timer callback at %f", now.seconds());
 
-        rclcpp::sleep_for(std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::duration<double>(timer_execution_delay_)));
+        burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(timer_execution_delay_)));
+    }
+    void burn_cpu_cycles(std::chrono::nanoseconds duration)
+    {
+        if (duration > std::chrono::nanoseconds::zero()) {
+        auto end_time = examples_rclcpp_cbg_executor::get_current_thread_time() + duration;
+        int x = 0;
+        bool do_again = true;
+        while (do_again) {
+        while (x != std::rand() && x % 1000 != 0) {
+            x++;
+        }
+        do_again = (examples_rclcpp_cbg_executor::get_current_thread_time() < end_time);
+        }
+    }
     }
 };
 

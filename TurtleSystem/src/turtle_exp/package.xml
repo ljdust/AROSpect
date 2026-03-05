@@ -4,7 +4,7 @@
   <version>0.0.1</version>
   <description>Experiment framework with turtlesim for timing analysis using AROSpect.</description>
 
-  <maintainer email="XXXX">XXXX</maintainer>
+  <maintainer email="lukas@scailab.se">Lukas Dust - SCANDINAVIAN AI LABORATORY - SCAILAB AB</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

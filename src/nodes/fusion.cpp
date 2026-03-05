@@ -2,6 +2,8 @@
 #include "builtin_interfaces/msg/time.hpp"
 #include "your_package_name/msg/counter_msg.hpp"
 #include "your_package_name/msg/stamped_id.hpp"
+#include "./utilities.hpp"
+
 
 
 #include <chrono>
@@ -20,20 +22,20 @@ public:
         this->declare_parameter<int>("num_subscriptions", 1);
         this->declare_parameter<std::vector<std::string>>("subscription_topics");
         this->declare_parameter<std::string>("fusion_output_topic", "/fusion/output");
-        this->declare_parameter<double>("timer_period", 1.0);
-        this->declare_parameter<double>("execution_delay", 0.1);
+        this->declare_parameter<double>("fusion_timer_period_ms", 1.0);
+        this->declare_parameter<double>("execution_delay_ms", 0.1);
         this-> declare_parameter<int>("fusion_id",10);
         this-> declare_parameter<int>("fusion_output_callback",0);
         this->declare_parameter<bool>("enable_timer", false);
-        this->declare_parameter<double>("timer_frequency", 1.0);
-        this->declare_parameter<double>("timer_execution_delay", 0.0);
+        this->declare_parameter<double>("distraction_timer_period_ms", 1.0);
+        this->declare_parameter<double>("distraction_timer_execution_delay_ms", 0.0);
 
         std::string mode = this->get_parameter("mode").as_string();
         num_subs_ = this->get_parameter("num_subscriptions").as_int();
         auto topics = this->get_parameter("subscription_topics").as_string_array();
         std::string out_topic = this->get_parameter("fusion_output_topic").as_string();
-        double exec_delay = this->get_parameter("execution_delay").as_double();
-        double timer_period = this->get_parameter("timer_period").as_double();
+        double exec_delay = this->get_parameter("execution_delay_ms").as_double();
+        double timer_period = this->get_parameter("fusion_timer_period_ms").as_double();
         fusion_id_ = this->get_parameter("fusion_id").as_int();
         fusion_output_callback_ = this->get_parameter("fusion_output_callback").as_int();
 
@@ -59,7 +61,8 @@ public:
                     new_msg.counter = idx+1;
                     msg_bucket[i] = new_msg;
 
-                    std::this_thread::sleep_for(std::chrono::duration<double>(exec_delay));
+                    burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(exec_delay)));
 
                     RCLCPP_INFO(this->get_logger(), "Delayed callback %d executed.", i);
 
@@ -112,13 +115,14 @@ public:
                     new_msg.counter = idx+1;
                     msg_bucket[i] = new_msg;
                     //RCLCPP_INFO(this->get_logger(), "Delayed callback %d start.", i);
-                    std::this_thread::sleep_for(std::chrono::duration<double>(exec_delay));
+                    burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(exec_delay)));
 
                     //RCLCPP_INFO(this->get_logger(), "Delayed callback %d executed.", i);
                 };
                 subscriptions_.push_back(this->create_subscription<CounterMsg>(topic, 10, callback));
             }
-            auto period = std::chrono::duration<double>(timer_period);
+            auto period = std::chrono::duration<double, std::milli>(timer_period);
             fusion_timer_ = this->create_wall_timer(
                 period,
                 [this, exec_delay]() {
@@ -139,7 +143,8 @@ public:
                     new_entry2.id = fusion_id_;
                     new_msg2.stamped_ids[element_cnt]=new_entry2;
                     new_msg2.counter = element_cnt+1;
-                    std::this_thread::sleep_for(std::chrono::duration<double>(exec_delay));
+                    burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(exec_delay)));
 
                     // Forward message on first subscription
                     publisher_->publish(new_msg2);
@@ -148,9 +153,9 @@ public:
          }
 
         if (this->get_parameter("enable_timer").as_bool()) {
-            double freq = this->get_parameter("timer_frequency").as_double();
-            timer_execution_delay_ = this->get_parameter("timer_execution_delay").as_double();
-            auto period = std::chrono::duration<double>(freq);
+            double freq = this->get_parameter("distraction_timer_period_ms").as_double();
+            timer_execution_delay_ = this->get_parameter("distraction_timer_execution_delay_ms").as_double();
+            auto period = std::chrono::duration<double, std::milli>(freq);
             timer_ = this->create_wall_timer(period, std::bind(&FusionNode::timer_callback, this));
         }
     }
@@ -171,8 +176,23 @@ private:
     void timer_callback()
     {
         auto t0 = this->now();
-        std::this_thread::sleep_for(std::chrono::duration<double>(timer_execution_delay_));
+        burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(timer_execution_delay_)));
         //RCLCPP_INFO(this->get_logger(), "Timer callback triggered at %.3f", t0.seconds());
+    }
+    void burn_cpu_cycles(std::chrono::nanoseconds duration)
+    {
+        if (duration > std::chrono::nanoseconds::zero()) {
+        auto end_time = examples_rclcpp_cbg_executor::get_current_thread_time() + duration;
+        int x = 0;
+        bool do_again = true;
+        while (do_again) {
+        while (x != std::rand() && x % 1000 != 0) {
+            x++;
+        }
+        do_again = (examples_rclcpp_cbg_executor::get_current_thread_time() < end_time);
+        }
+    }
     }
 };
 

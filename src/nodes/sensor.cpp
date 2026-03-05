@@ -7,6 +7,8 @@
 #include "rclcpp/rclcpp.hpp"
 #include "your_package_name/msg/counter_msg.hpp"
 #include "your_package_name/msg/stamped_id.hpp"
+#include "./utilities.hpp"
+
 
 using namespace std::chrono_literals;
 using your_package_name::msg::CounterMsg;
@@ -19,17 +21,17 @@ public:
     : Node("sensor_node"), counter_(0)
     {
         this->declare_parameter<std::string>("topic_name", "sensor_1/data");
-        this->declare_parameter<double>("timer_frequency", 1.0);
-        this->declare_parameter<double>("execution_delay", 0.0);
+        this->declare_parameter<double>("timer_period_ms", 1.0);
+        this->declare_parameter<double>("execution_delay_ms", 0.0);
         this-> declare_parameter<int>("sensor_id",0);
 
         topic_name_ = this->get_parameter("topic_name").as_string();
-        execution_delay_ = this->get_parameter("execution_delay").as_double();
-        double frequency = this->get_parameter("timer_frequency").as_double();
+        execution_delay_ = this->get_parameter("execution_delay_ms").as_double();
+        double period_s = this->get_parameter("timer_period_ms").as_double();
         sensor_id_ = this->get_parameter("sensor_id").as_int();
 
         publisher_ = this->create_publisher<CounterMsg>(topic_name_, 10);
-        auto period = std::chrono::duration<double>(frequency);
+        auto period = std::chrono::duration<double, std::milli>(period_s);
         timer_ = this->create_wall_timer(period, std::bind(&SensorNode::timer_callback, this));
     }
 
@@ -46,9 +48,24 @@ private:
         msg.stamped_ids[0]=entry;
         msg.counter=1;
 
-        std::this_thread::sleep_for(std::chrono::duration<double>(execution_delay_));
+        burn_cpu_cycles(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::duration<double, std::milli>(execution_delay_)));
 
         publisher_->publish(msg);
+    }
+    void burn_cpu_cycles(std::chrono::nanoseconds duration)
+    {
+        if (duration > std::chrono::nanoseconds::zero()) {
+        auto end_time = examples_rclcpp_cbg_executor::get_current_thread_time() + duration;
+        int x = 0;
+        bool do_again = true;
+        while (do_again) {
+        while (x != std::rand() && x % 1000 != 0) {
+            x++;
+        }
+        do_again = (examples_rclcpp_cbg_executor::get_current_thread_time() < end_time);
+        }
+    }
     }
 
     rclcpp::TimerBase::SharedPtr timer_;
